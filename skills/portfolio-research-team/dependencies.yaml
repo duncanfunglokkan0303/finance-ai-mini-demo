@@ -1,0 +1,49 @@
+# dependencies.yaml — Swarm Skill startup dependency check
+#
+# Agent reads this file in SKILL.md Workflow Step 0 (pre-flight).
+# Each entry is checked. Results are reported to the user, who decides go/no-go.
+#
+# THIS FILE IS POPULATED FROM STAGE 2 AUTO-MATCHING RESULTS.
+# Local skill scan performed during authoring: the installed skills
+# (agent-creator, baoyu-image-gen, docx-pro, huawei-cloud-maas-setup,
+# local-doc-ocr, pdf-extraction, plugin-creator, pptx-generator,
+# rsi-program-dataset-creator, skill-creator, skill-creator-normal,
+# skill-omni-creation, swarmskill-creator, xlsx) are authoring/formatting
+# tools, none of which apply to stdlib-only offline portfolio math.
+# -> `skills: []` after confirming no matches.
+
+# Required data inputs (fixed by the experiment; declared here so pre-flight
+# verifies them, and mirrored in SKILL.md frontmatter `data`).
+data:
+  - name: data/t2/daily_prices.csv
+    required: true
+    purpose: "Only experiment input (unchanged): SPY/TLT/GLD daily closes with adjusted_close; use adjusted_close for all valuation math."
+  - name: data/t2/data_dictionary.md
+    required: true
+    purpose: "Provenance and validation limits for daily_prices.csv; must be read for source context and fee conventions."
+  - name: data/t2/fund_info.csv
+    required: true
+    purpose: "Three disclosed fund records (expense ratios, sources, dates). Fees must NOT be deducted again in this experiment."
+
+skills:
+  # --- Local skills (discovered in Stage 2 auto-matching) ---
+  # None of the installed skills apply to this workflow: the experiment is
+  # stdlib-only, offline portfolio math plus a self-contained static HTML
+  # page and Markdown notes. Confirmed by scanning the local skills list —
+  # `[]` means "checked, confirmed none".
+  []
+
+tools:
+  # --- Local tools (probed in Stage 2 auto-matching) ---
+  - name: python3
+    source: local
+    required: true
+    purpose: "Runs the stdlib-only offline experiment CLI (prepare/baseline/optimize/evaluate/page) and the reviewer's independent stdlib implementation; full numeric precision for 1e-12 tolerances."
+  - name: scripts/t3_portfolio.py
+    source: local
+    required: true
+    purpose: "The fixed-experiment tool with subcommands prepare|baseline|optimize|evaluate|page; refuses to overwrite existing outputs and enforces the approved-candidate hash check before test evaluation."
+  - name: browser
+    source: local
+    required: true
+    purpose: "Used by the Independent Reviewer to open docs/t3/portfolio/index.html and verify the rendered result; a source-code check alone cannot establish that the page displays correctly."

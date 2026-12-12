@@ -1,0 +1,28 @@
+# Reviewer validator re-run record (t3-skill-validate)
+
+Command used (re-run by reviewer on 2026-12-12, after package built by skill-packager):
+
+```
+cd /Users/lokkanfung/Documents/finance-ai-mini-demo1
+/opt/anaconda3/bin/python3 /Users/lokkanfung/.jiuwenswarm/agent/workspace/skills/swarmskill-creator/scripts/validate_swarmskill.py skills/portfolio-research-team/
+```
+
+Output:
+
+```
+Validating Swarm Skill: /Users/lokkanfung/Documents/finance-ai-mini-demo1/skills/portfolio-research-team
+
+
+[PASS] 0 warning(s), 0 error(s).
+```
+
+Exit status: **0 (PASS)**.
+
+## Environment note
+
+The default `python3` (3.9, CommandLineTools) does NOT have PyYAML, so the validator
+refuses to run with it ([USAGE ERROR] PyYAML is required). The packager used the
+already-installed Anaconda Python `/opt/anaconda3/bin/python3` (Python 3.13, PyYAML 6.0.2)
+without performing any install. The reviewer independently re-ran the validator with the
+same already-present interpreter and obtained the identical PASS (exit 0). No installs
+were performed by either party.

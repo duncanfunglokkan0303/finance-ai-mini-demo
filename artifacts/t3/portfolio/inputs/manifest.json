@@ -1,0 +1,11 @@
+{
+  "files": {
+    "design.json": "3e22e18f681111e545c86f852507506bb3ab4b10659aff480f5100e78b694763",
+    "test.json": "2efe2dbf502737800eda00f2dcc60c0cc82e982c216a8bdb1737a799bfa5ddb1"
+  },
+  "note": "Procedural separation only. Both windows are historical and were available in T2.",
+  "source": "data/t2/daily_prices.csv",
+  "source_observations_per_etf": 2512,
+  "source_sha256": "5d3f12cd0f9e2dc6cdefaf4fd42bf58189076426eaf782cd741d51130aea711f",
+  "version": 1
+}

@@ -1,0 +1,4 @@
+Validating Swarm Skill: /Users/lokkanfung/Documents/finance-ai-mini-demo1/skills/portfolio-research-team
+
+
+[PASS] 0 warning(s), 0 error(s).
